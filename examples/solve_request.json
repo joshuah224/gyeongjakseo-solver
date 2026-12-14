@@ -1,0 +1,431 @@
+{
+  "config": {
+    "start_date": "2026-12-14",
+    "num_days": 7,
+    "min_rest_hours": 8,
+    "max_shifts_per_day": 2,
+    "weights": {
+      "spacing": 40,
+      "fairness": 30,
+      "fairness_total": 3,
+      "night_fairness": 30,
+      "night_fairness_total": 10,
+      "randomness": 1
+    },
+    "duties": [
+      {
+        "name": "불침번",
+        "people": 2,
+        "require_senior": true,
+        "excluded_roles": [
+          "의무병"
+        ],
+        "shifts": [
+          {
+            "start": "22:00",
+            "hours": 2
+          },
+          {
+            "start": "00:00",
+            "hours": 2,
+            "points": 3
+          },
+          {
+            "start": "02:00",
+            "hours": 2,
+            "points": 3
+          },
+          {
+            "start": "04:00",
+            "hours": 2
+          }
+        ]
+      },
+      {
+        "name": "위병소",
+        "people": 2,
+        "require_senior": true,
+        "excluded_roles": [
+          "의무병"
+        ],
+        "shifts": [
+          {
+            "start": "06:00",
+            "hours": 4
+          },
+          {
+            "start": "10:00",
+            "hours": 4
+          },
+          {
+            "start": "14:00",
+            "hours": 4
+          },
+          {
+            "start": "18:00",
+            "hours": 4
+          }
+        ]
+      },
+      {
+        "name": "CCTV",
+        "people": 1,
+        "shifts": [
+          {
+            "start": "00:00",
+            "hours": 3,
+            "points": 4
+          },
+          {
+            "start": "03:00",
+            "hours": 3,
+            "points": 4
+          },
+          {
+            "start": "06:00",
+            "hours": 3
+          },
+          {
+            "start": "09:00",
+            "hours": 3
+          },
+          {
+            "start": "12:00",
+            "hours": 3
+          },
+          {
+            "start": "15:00",
+            "hours": 3
+          },
+          {
+            "start": "18:00",
+            "hours": 3
+          },
+          {
+            "start": "21:00",
+            "hours": 3
+          }
+        ]
+      },
+      {
+        "name": "당직",
+        "people": 1,
+        "excluded_roles": [
+          "의무병"
+        ],
+        "shifts": [
+          {
+            "start": "18:00",
+            "hours": 14,
+            "points": 6
+          }
+        ]
+      }
+    ],
+    "target_gap_hours": 20,
+    "night_hours": [
+      0,
+      6
+    ]
+  },
+  "soldiers": [
+    {
+      "id": "S01",
+      "name": "김민준",
+      "rank": "병장",
+      "role": "의무병",
+      "prior_load": 0
+    },
+    {
+      "id": "S02",
+      "name": "이서준",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S03",
+      "name": "박도윤",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S04",
+      "name": "최예준",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S05",
+      "name": "정시우",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S06",
+      "name": "강하준",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S07",
+      "name": "조주원",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S08",
+      "name": "윤지호",
+      "rank": "병장",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S09",
+      "name": "장지후",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S10",
+      "name": "임준우",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S11",
+      "name": "한준서",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S12",
+      "name": "오건우",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S13",
+      "name": "서도현",
+      "rank": "상병",
+      "role": "운전병",
+      "prior_load": 4
+    },
+    {
+      "id": "S14",
+      "name": "신현우",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S15",
+      "name": "권우진",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S16",
+      "name": "황선우",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S17",
+      "name": "안연우",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S18",
+      "name": "송유준",
+      "rank": "상병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S19",
+      "name": "류정우",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S20",
+      "name": "홍승우",
+      "rank": "일병",
+      "role": "운전병",
+      "prior_load": 0
+    },
+    {
+      "id": "S21",
+      "name": "김승현",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S22",
+      "name": "이시윤",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S23",
+      "name": "박준혁",
+      "rank": "일병",
+      "role": "의무병",
+      "prior_load": 2
+    },
+    {
+      "id": "S24",
+      "name": "최은우",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S25",
+      "name": "정지환",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S26",
+      "name": "강승민",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S27",
+      "name": "조지우",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S28",
+      "name": "윤유찬",
+      "rank": "일병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S29",
+      "name": "장윤우",
+      "rank": "이병",
+      "role": "의무병",
+      "prior_load": 0
+    },
+    {
+      "id": "S30",
+      "name": "임민성",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S31",
+      "name": "한준영",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S32",
+      "name": "오시후",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 2
+    },
+    {
+      "id": "S33",
+      "name": "서진우",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 0
+    },
+    {
+      "id": "S34",
+      "name": "신지원",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S35",
+      "name": "권수호",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 4
+    },
+    {
+      "id": "S36",
+      "name": "황재윤",
+      "rank": "이병",
+      "role": "보병",
+      "prior_load": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "soldier_id": "S05",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "reason": "휴가",
+      "duty": ""
+    },
+    {
+      "soldier_id": "S12",
+      "start": "2026-12-16 09:00",
+      "end": "2026-12-20",
+      "reason": "휴가",
+      "duty": ""
+    },
+    {
+      "soldier_id": "S20",
+      "start": "2026-12-15 08:00",
+      "end": "2026-12-15 17:00",
+      "reason": "병원 진료",
+      "duty": ""
+    },
+    {
+      "soldier_id": "S27",
+      "start": "2026-12-17",
+      "end": "2026-12-19",
+      "reason": "파견",
+      "duty": ""
+    },
+    {
+      "soldier_id": "S08",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "reason": "발목 부상",
+      "duty": "위병소;불침번"
+    },
+    {
+      "soldier_id": "S14",
+      "start": "2026-12-18 06:00",
+      "end": "2026-12-19 12:00",
+      "reason": "작전",
+      "duty": ""
+    }
+  ],
+  "seed": 42,
+  "time_limit": 10
+}

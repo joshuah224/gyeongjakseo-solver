@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "API 서버 실행 (uvicorn)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--reload", "--port", "8000"],
+      "env": { "SOLVER_WORKERS": "8", "DEFAULT_TIME_LIMIT": "15" },
+      "jinja": true
+    },
+    {
+      "name": "API 서버 실행 (무료 서버 모드)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--port", "8000"],
+      "env": { "SOLVER_WORKERS": "1", "DEFAULT_TIME_LIMIT": "5" }
+    },
+    {
+      "name": "근무 유형 목록 (CLI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.roster_solver",
+      "args": ["duties", "list", "--config", "app/sample_data/config.json"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

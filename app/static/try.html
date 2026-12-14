@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경작서 생성 테스트</title>
+<style>
+  :root { --olive:#46552a; --field:#3c4a22; --rule:#dcdfd3; --mute:#5d6452; --red:#c3311f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:#1b1f15; background:#fff; }
+  header { background:var(--field); color:#f3f1e6; padding:20px max(4vw,16px); }
+  h1 { margin:0; font-size:28px; }
+  header p { margin:4px 0 0; color:#d6d8c4; }
+  main { padding:20px max(4vw,16px); max-width:1240px; margin:0 auto; }
+  button { min-height:44px; padding:8px 18px; border-radius:7px; border:1px solid var(--olive); background:var(--olive); color:#fff; font:inherit; font-weight:700; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .msg { color:var(--mute); }
+  .err { color:var(--red); }
+  ul.checks { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:6px 18px; }
+  .scroll { overflow-x:auto; margin:10px 0 24px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border:1px solid var(--rule); padding:6px; text-align:left; vertical-align:top; white-space:nowrap; }
+  th { background:#f4f5ef; }
+  h2 { font-size:18px; margin:18px 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>경작서 생성 테스트</h1>
+  <p>서버에 있는 예시 데이터(병사 36명, 근무 4종, 열외 6건)로 경작서를 생성합니다.</p>
+</header>
+<main>
+  <div class="bar">
+    <button id="go" type="button">예시 데이터로 생성</button>
+    <span class="msg" id="msg">버튼을 누르면 생성이 시작됩니다. 무료 서버에서는 20초 정도 걸립니다.</span>
+  </div>
+  <ul class="checks" id="checks"></ul>
+  <div id="out"></div>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const WD = ["일","월","화","수","목","금","토"];
+
+  function render(body) {
+    $("checks").innerHTML = body.checks.map(c =>
+      `<li>${c.passed ? "✔" : "✖"} ${esc(c.rule)}${c.passed ? "" : " — " + esc(c.detail)}</li>`).join("");
+    const byDuty = {};
+    for (const sh of body.shifts) (byDuty[sh.duty] ??= []).push(sh);
+    $("out").innerHTML = Object.entries(byDuty).map(([duty, list]) => {
+      const days = [...new Set(list.map(s => s.day))].sort();
+      const times = [...new Set(list.map(s => s.start.slice(11, 16)))];
+      const cell = (d, t) => {
+        // "day" is the duty day: the 00:00 불침번 shift belongs to the night it starts
+        const sh = list.find(s => s.day === d && s.start.slice(11, 16) === t);
+        return sh ? sh.soldiers.map(p => esc(p.rank + " " + p.name)).join("<br>") : "";
+      };
+      const head = days.map(d => { const x = new Date(d + "T12:00"); return `<th>${x.getMonth()+1}/${x.getDate()}(${WD[x.getDay()]})</th>`; }).join("");
+      const rows = times.map(t => `<tr><th>${esc(t)}</th>${days.map(d => `<td>${cell(d, t)}</td>`).join("")}</tr>`).join("");
+      return `<h2>${esc(duty)}</h2><div class="scroll"><table><thead><tr><th>시간</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }).join("");
+  }
+
+  $("go").addEventListener("click", async () => {
+    $("go").disabled = true; $("checks").innerHTML = ""; $("out").innerHTML = "";
+    const t0 = Date.now();
+    const tick = setInterval(() => { $("msg").className = "msg"; $("msg").textContent = `생성 중… ${Math.round((Date.now() - t0) / 1000)}초`; }, 500);
+    try {
+      const sample = await (await fetch("/api/sample")).json();
+      const res = await fetch("/api/solve", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...sample, seed: Math.floor(Math.random() * 1e6) }) });
+      const body = await res.json();
+      clearInterval(tick);
+      if (!body.ok) { $("msg").className = "msg err"; $("msg").textContent = (body.problems || [body.detail]).join(" / "); return; }
+      $("msg").textContent = `완료: ${body.solve_seconds}초, seed ${body.seed}`;
+      render(body);
+    } catch (e) {
+      clearInterval(tick); $("msg").className = "msg err"; $("msg").textContent = "서버에 연결할 수 없습니다: " + e.message;
+    } finally { $("go").disabled = false; }
+  });
+}
+</script>
+</body>
+</html>

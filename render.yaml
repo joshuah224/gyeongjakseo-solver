@@ -1,0 +1,20 @@
+# Render Blueprint: Render reads this file when you choose New → Blueprint.
+# (You can also create the web service by hand in the dashboard; see README step 6.)
+services:
+  - type: web
+    name: gyeongjakseo-solver
+    runtime: python
+    plan: free                      # 0.1 CPU / 512 MB; sleeps after 15 min without requests
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true                # redeploy automatically on every git push
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: SOLVER_WORKERS         # 1 = fast local-search mode for tiny CPUs
+        value: "1"
+      - key: DEFAULT_TIME_LIMIT     # seconds per roster; ~2 s of real CPU on the free plan
+        value: "20"
+      - key: MAX_TIME_LIMIT
+        value: "60"

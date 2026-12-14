@@ -1,0 +1,9 @@
+# Solver
+ortools==9.15.6755
+# Web API
+fastapi==0.168.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+# Tests (Render installs these too; they are small)
+pytest==9.1.1
+httpx==0.29.0
